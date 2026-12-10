@@ -114,6 +114,10 @@
       margin-top: 2em;
     }
 
+    .closing {
+      margin-top: 2.5em;
+    }
+
     b {
       font-weight: 700;
     }
@@ -164,6 +168,7 @@
   <header>
     <h1>Jae-Yong Lee</h1>
     <p>Operations for Deep Tech, Robotics, Dual-Use, and Defense</p>
+    <p><a href="mailto:jaeyong.lee@alum.mit.edu">Email</a> · <a href="https://www.linkedin.com/in/jae-yonglee/" target="_blank" rel="noopener">LinkedIn</a></p>
   </header>
 
   <main>
@@ -189,26 +194,27 @@
       <p><b>Geopolitics</b>: My understanding of geopolitics comes from living in other societies. During the 2011 Arab Spring, I worked frontline security at a refugee center and assessed the human reality behind the headlines. Later, as a diplomatic attaché in Beijing, I learned how China works from inside Chinese society, well beyond the embassy's official circles. I connect high-level strategy with ground truth, and I notice when the two stop matching.</p>
     </section>
 
-    <section>
-      <h2>Contact</h2>
+    <section class="closing">
       <p>If you are building technology that matters, whether in defense, dual-use, robotics, or anywhere the operational problems are genuinely hard, <a href="mailto:jaeyong.lee@alum.mit.edu">I would like to hear from you</a>.</p>
-      <p><a href="https://www.linkedin.com/in/jae-yonglee/" target="_blank" rel="noopener">LinkedIn profile</a></p>
     </section>
   </main>
 
   <script>
     const toggleButton = document.getElementById('toggle-dark');
     const body = document.body;
-    function updateButtonText() {
-      toggleButton.textContent = body.classList.contains('dark-mode')
-        ? 'Toggle Light Mode'
-        : 'Toggle Dark Mode';
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    function applyMode() {
+      const dark = body.classList.contains('dark-mode');
+      // "only light" tells browsers with forced dark modes (Brave Night mode) not to re-darken the light theme
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'only light';
+      themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
+      toggleButton.textContent = dark ? 'Toggle Light Mode' : 'Toggle Dark Mode';
     }
     toggleButton.addEventListener('click', () => {
       body.classList.toggle('dark-mode');
-      updateButtonText();
+      applyMode();
     });
-    updateButtonText();
+    applyMode();
   </script>
 </body>
 </html>
